@@ -1,0 +1,175 @@
+1
+00:00:00,040 --> 00:00:02,430
+¿Atiendes tu tienda tú solo?
+
+2
+00:00:02,460 --> 00:00:04,680
+Llega el proveedor con dos botellas rotas
+
+3
+00:00:04,710 --> 00:00:07,080
+y ya tienes gente esperando en caja.
+
+4
+00:00:07,110 --> 00:00:10,630
+ORVIA te ayuda a manejar la tienda desde el chat.
+
+5
+00:00:10,660 --> 00:00:13,030
+Normalmente tendría que abrir inventario,
+
+6
+00:00:13,060 --> 00:00:15,270
+buscar el producto, cambiar el precio
+
+7
+00:00:15,300 --> 00:00:16,720
+y pasar a ventas.
+
+8
+00:00:16,750 --> 00:00:19,930
+Mira cómo lo hago con un solo mensaje.
+
+9
+00:00:19,960 --> 00:00:22,090
+Ingresa 24 Coca-Colas,
+
+10
+00:00:22,120 --> 00:00:24,740
+retira 2 botellas porque se rompieron,
+
+11
+00:00:24,770 --> 00:00:27,220
+cambia su precio a 9 bolivianos,
+
+12
+00:00:27,250 --> 00:00:28,740
+vende 6 Coca-Colas
+
+13
+00:00:28,770 --> 00:00:30,580
+y dime cuánto vendí hoy.
+
+14
+00:00:30,610 --> 00:00:33,480
+Dame un informe de los cambios.
+
+15
+00:00:33,510 --> 00:00:35,640
+Pulso «Enviar» una sola vez.
+
+16
+00:00:35,670 --> 00:00:38,520
+El coordinador de ORVIA reparte cinco tareas
+
+17
+00:00:38,550 --> 00:00:41,940
+entre tres agentes de inteligencia artificial.
+
+18
+00:00:43,980 --> 00:00:46,760
+Inventario suma las 24 botellas,
+
+19
+00:00:46,790 --> 00:00:48,270
+descuenta las dos rotas
+
+20
+00:00:48,300 --> 00:00:50,440
+y cambia el precio de Bs 8,50
+
+21
+00:00:50,470 --> 00:00:52,750
+a Bs 9.
+
+22
+00:00:52,780 --> 00:00:54,920
+Comercial usa el precio nuevo.
+
+23
+00:00:54,950 --> 00:00:57,950
+Seis por nueve, 54 bolivianos.
+
+24
+00:00:57,980 --> 00:01:00,840
+Ahí está el número de mi comprobante.
+
+25
+00:01:00,870 --> 00:01:04,120
+Financiero suma esta venta a las tres anteriores.
+
+26
+00:01:04,150 --> 00:01:05,390
+En total, hoy vendí
+
+27
+00:01:05,420 --> 00:01:10,080
+916 bolivianos con 50 centavos.
+
+28
+00:01:10,110 --> 00:01:12,000
+¿Y cuántas botellas quedan?
+
+29
+00:01:12,030 --> 00:01:14,160
+Empecé con 124.
+
+30
+00:01:14,190 --> 00:01:16,160
+Ahora tengo 140.
+
+31
+00:01:16,190 --> 00:01:19,380
+Las dos rotas no cuentan como venta.
+
+32
+00:01:19,410 --> 00:01:21,860
+Antes de hacer otro pedido, pregunto…
+
+33
+00:01:21,890 --> 00:01:24,020
+¿Qué productos tienen stock bajo?
+
+34
+00:01:24,050 --> 00:01:25,860
+Me quedan seis unidades de leche
+
+35
+00:01:25,890 --> 00:01:28,300
+y siete de aceite.
+
+36
+00:01:28,330 --> 00:01:30,450
+Cuando llega el pedido, escribo…
+
+37
+00:01:30,480 --> 00:01:33,090
+Ingresa 12 unidades de Leche PIL,
+
+38
+00:01:33,120 --> 00:01:35,660
+ingresa 6 unidades de Aceite Fino
+
+39
+00:01:35,690 --> 00:01:38,380
+y dime qué productos tienen stock bajo.
+
+40
+00:01:38,410 --> 00:01:40,920
+Dame un informe de los cambios.
+
+41
+00:01:43,980 --> 00:01:46,670
+La leche subió de 6 a 18.
+
+42
+00:01:46,700 --> 00:01:49,640
+El aceite, de 7 a 13.
+
+43
+00:01:49,670 --> 00:01:51,470
+Ya tengo suficiente de ambos.
+
+44
+00:01:51,500 --> 00:01:55,750
+Tres mensajes y todo desde el chat.

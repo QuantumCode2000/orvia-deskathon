@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "id": "orvia-cierre",
+  "name": "ORVIA · Cierre de caja",
+  "version": "0.1.0",
+  "description": "Compara el total cobrado en la tienda con las ventas del informe diario de ORVIA.",
+  "author": "ORVIA",
+  "sdk": 8,
+  "permissions": [
+    "agent"
+  ],
+  "contributes": {
+    "panel": {
+      "entry": "index.html"
+    }
+  },
+  "agent": {
+    "summary": "Abre informes diarios de ORVIA y concilia los cobros de una tienda en bolivianos.",
+    "actions": [
+      {
+        "name": "consultar_cierre",
+        "description": "Devuelve la empresa, el corte, las ventas y el estado de la conciliación del informe abierto. Los importes están en centavos de boliviano.",
+        "kind": "read",
+        "input": {
+          "type": "object"
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "estado": {
+              "type": "string",
+              "maxLength": 12,
+              "enum": [
+                "sin_informe",
+                "pendiente",
+                "cuadra",
+                "faltante",
+                "excedente"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "empresa": {
+              "type": "string",
+              "maxLength": 160
+            },
+            "fecha": {
+              "type": "string",
+              "maxLength": 10
+            },
+            "corte": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "ventas": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "centavos": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "cobrado": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "diferencia": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "estado"
+          ]
+        }
+      },
+      {
+        "name": "importar_cierre",
+        "description": "Abre el contenido del archivo de cierre diario exportado por ORVIA. Reemplaza el informe visible. Reabrir el mismo corte conserva su conteo.",
+        "kind": "write",
+        "input": {
+          "type": "object",
+          "properties": {
+            "informe": {
+              "type": "string",
+              "maxLength": 2000
+            }
+          },
+          "required": [
+            "informe"
+          ]
+        }
+      },
+      {
+        "name": "conciliar_cobros",
+        "description": "Registra el total efectivamente cobrado por todos los medios de pago para el identificador del cierre abierto, en centavos de boliviano.",
+        "kind": "write",
+        "input": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "centavos": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "id",
+            "centavos"
+          ]
+        }
+      }
+    ]
+  }
+}

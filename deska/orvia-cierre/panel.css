@@ -1,0 +1,21 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; background: var(--deska-bg, #f5f8f9); color: var(--deska-text, #1b2a34); font: 15px/1.45 var(--deska-font-ui, system-ui, sans-serif) }
+main { max-width: 38rem; margin: auto; padding: clamp(16px, 5vw, 32px) }
+header { display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid var(--deska-border, #d0dee0); padding-bottom: 12px; flex-wrap: wrap }
+.brand { color: #00756e; font-size: 26px; font-weight: 800; letter-spacing: -.07em }
+h1 { margin: 0; font-size: 20px }
+#company { font-weight: 700; font-size: 19px; margin: 20px 0 0; overflow-wrap: anywhere }
+#cut, form p { font-size: 13px; margin: 3px 0 13px }
+.total { display: grid; gap: 2px; margin: 14px 0 20px; padding-inline-start: 14px; border-inline-start: 4px solid #0a9386 }
+.total strong { font-size: clamp(21px, 6vw, 32px); font-variant-numeric: tabular-nums; overflow-wrap: anywhere }
+label { font-weight: 650 }
+.controls { display: flex; flex-wrap: wrap; gap: 8px }
+input, button, .file { font: inherit; padding: 8px 12px; border-radius: 7px }
+#amount { min-width: 5rem; width: 9rem; max-width: 100%; color: inherit; background: transparent; border: 1px solid var(--deska-border, #89a1a7) }
+button { background: #006c66; border: 0; color: white; font-weight: 650; cursor: pointer }
+.file { display: inline-grid; position: relative; border: 1px solid var(--deska-border, #89a1a7); margin-top: 10px; cursor: pointer }
+.file:focus-within { outline: 2px solid #13867c }
+#file { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer }
+output { display: block; font-weight: 650; margin: 14px 0 }
+#status { margin: 8px 0; font-size: 13px }

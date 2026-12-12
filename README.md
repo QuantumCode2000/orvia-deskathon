@@ -1,0 +1,126 @@
+# ORVIA Core
+
+## Compras y tareas en el chat
+
+En Mercado Andino, escribe «Compré 10 cajas de Aceite Fino a Bs 7,50 por unidad». Cuando Orvia pregunte el contenido de cada caja, responde «12». La compra agrega 120 unidades por Bs 900. En Inventario, **Ver lotes** muestra la fecha, el almacén, las unidades recibidas y los costos antes y después de la compra. El promedio se calcula para toda la empresa. Las ventas anteriores conservan el costo con que se registraron.
+
+Mientras falta algún dato puedes consultar «¿Cuánto vendí hoy?» o pulsar **Nueva instrucción**. Luego pulsa **Retomar**. El panel **En vivo** muestra los encargos y el traspaso entre Inventario y Financiero. Los mensajes y las tareas pendientes se recuperan al recargar. Los lotes registran recepciones, sin seguimiento de vencimientos ni consumo por lote.
+
+[Especificación 005](docs/specs/005-motor-de-agentes.md) · [Evaluación reproducible](docs/evaluacion-motor-005.md)
+
+Al actualizar, compila la interfaz con `npm run build` y reinicia la instancia. El servidor crea las tablas de tareas, eventos, pasos y compras sin borrar el historial. El modo de demostración comparte un usuario por instalación. Las consultas y operaciones con lenguaje libre requieren OpenRouter configurado en el backend. La compra del ejemplo admite resolución local.
+
+ORVIA es para quien atiende una tienda. La persona cuenta lo que acaba de vender y recibe el comprobante. ORVIA descuenta las unidades, registra el ingreso y conserva la conversación. Al terminar el turno, puede pedir el informe del día y llevarse las ventas en CSV. [Ver la demo de 41 segundos](docs/demo-orvia.mp4)
+
+Puedes empezar escribiendo solo «aceite fino». ORVIA busca en el catálogo de la empresa. Si lo encuentra, abre su ficha. Si el artículo falta y tienes permiso, ofrece crearlo y pregunta por los datos necesarios. Después puedes referirte a él diciendo «quiero cambiar su precio». [Herramientas del chat](docs/specs/004-herramientas-en-el-chat.md) · [Pruebas de conversación](docs/pruebas-chat-natural.md) · [Criterios de la hackathon](docs/specs/002-entrega-hackathon.md)
+
+La [especificación de navegación de los agentes](docs/specs/001-navegacion-de-agentes.md) describe el trabajo de cada agente, el destino de cada operación y los criterios para añadir capacidades.
+
+Prototipo local para ejecutar operaciones de una empresa mediante instrucciones en español. El panel usa React, TypeScript, shadcn/ui y Vite. FastAPI sirve la API y el panel compilado desde el mismo puerto. PostgreSQL guarda las operaciones y LangGraph coordina los servicios comerciales, de inventario y financieros.
+
+## Probar la primera venta
+
+1. Abre [el panel local](http://127.0.0.1:8077) y selecciona **Mercado Andino**.
+2. Pulsa **Registrar venta** en el chat o, con IA habilitada, dicta «Me acaban de comprar cinco Coca-Colas, anótalo por favor».
+3. Envía la instrucción con **Enter**. A precio inicial de Bs 8,50, se registran Bs 42,50 y se descuentan cinco unidades.
+4. En **En vivo**, sigue el trabajo del coordinador y de los agentes de ventas, inventario y finanzas. Abre el comprobante para consultarlo o imprimirlo. En **Auditoría** puedes ver el precio aplicado, la actualización de stock y el registro financiero.
+
+En escritorio la conversación permanece a la izquierda mientras navegas por los módulos de la derecha. En móvil, alterna entre **Chat** y **Sistema**. La base de datos guarda el historial por usuario y empresa. Puedes cerrar la pestaña, abrir otra y retomar la conversación. **Ver mensajes anteriores** carga los turnos más antiguos. Al actualizar desde la versión previa, recarga la pestaña donde conversabas para recuperar lo que aún guarda.
+
+En el chat puedes preguntar **¿Qué ventas hubo hoy?** o **Muéstrame las ventas totales**. El informe muestra cada comprobante, las unidades y el importe de la empresa seleccionada. El día se calcula con la hora de La Paz. Pulsa **Descargar CSV** o pide **¿Y en CSV?** para obtener todas las filas del informe. La consulta funciona también con el rol de solo lectura.
+
+Cada envío lleva un identificador para que un reintento de red recupere el mismo resultado. La venta, el movimiento de existencias, el asiento financiero y la auditoría comparten una transacción. Un saldo insuficiente cancela la operación completa.
+
+## Espacios y permisos de demostración
+
+La demo abre una sesión local de Alex Rivera. En Mercado Andino puede vender, registrar productos, ajustar existencias, actualizar precios y configurar módulos. En Café Altura puede consultar los datos de esa empresa. El backend comprueba la pertenencia, el rol y los módulos en cada operación.
+
+La consola acepta frases libres mediante OpenRouter. Si falta la cantidad o el producto, pide el dato antes de ejecutar. Las órdenes exactas de la guía también funcionan con el intérprete local. Los cálculos y movimientos los ejecutan los servicios de la empresa en una transacción.
+
+Puedes dar de alta un artículo diciendo «Pepsi es un nuevo producto». ORVIA recuerda las respuestas sobre existencias, precio de venta y costo. Para el alta conversacional, si omites código, categoría y mínimo, el sistema genera un código y usa la categoría General y el mínimo cero. La conversación toma como contexto hasta seis turnos recientes de la empresa seleccionada.
+
+## Instalar el panel comunitario de Deska
+
+1. En Deska Desktop 2.9 o posterior, abre **Marketplace → My panels → Create a panel → Load a folder**. Elige la carpeta [deska/orvia-cierre](deska/orvia-cierre), que contiene el manifiesto.
+2. Selecciona **Add to canvas**. En ORVIA pide «¿Qué vendimos hoy?» y pulsa **Guardar cierre para Deska**. En el panel de Deska pulsa **Abrir archivo de cierre** y selecciona el JSON descargado.
+3. Introduce el total que contaste para esas ventas entre efectivo, tarjetas y transferencias. **Comparar** muestra cuánto falta, cuánto sobra o si el cierre cuadra. El conteo queda guardado en el panel de este equipo.
+4. Para usar sus acciones, habilita el MCP del panel en Deska. Desde una tarea supervisada local, pide «Consulta el cierre abierto de ORVIA» o «Conté 250 bolivianos entre todos los medios de pago. Compara mis cobros con este cierre». También puedes pedirle que abra un archivo de cierre que le hayas proporcionado. Para una carpeta de desarrollo, Deska expone las acciones mediante `panels_connected` y `panel_action`.
+
+| Acción | Qué hace |
+| --- | --- |
+| `importar_cierre` | Abre el contenido JSON del archivo diario exportado. |
+| `consultar_cierre` | Lee empresa, corte, número de ventas e importe. Devuelve el conteo y la diferencia cuando existen. |
+| `conciliar_cobros` | Compara el conteo en centavos con el informe identificado. |
+
+El panel trabaja con los totales al momento del corte y guarda la conciliación en Deska. Exporta otro informe después de nuevas ventas para actualizar el corte. [Guía de paneles MCP de Deska](https://deska.dev/docs/panel-mcp)
+
+## Conectar la IA y la voz
+
+Utiliza una clave de usuario de [OpenRouter](https://openrouter.ai/settings/keys) con saldo para los modelos de pago. Agrégala a `.env` en la raíz del proyecto, que solo utiliza el backend y que está excluido de Git. Conserva las líneas existentes de PostgreSQL y sesión. Para rotarla, reemplaza el valor de `OPENROUTER_API_KEY`.
+
+```dotenv
+OPENROUTER_API_KEY=tu_clave_de_openrouter
+OPENROUTER_MODEL=openai/gpt-6-luna
+OPENROUTER_FALLBACK_MODEL=openai/gpt-6-luna
+OPENROUTER_SPECIALIST_MODEL=openai/gpt-6-luna
+OPENROUTER_TRANSCRIPTION_MODEL=openai/whisper-large-v3-turbo
+```
+
+Reinicia la instancia local con `.\scripts\iniciar_demo.ps1 -Reiniciar` y recarga el panel. En la cabecera del chat aparece **IA habilitada**. Para Luna, OpenRouter prioriza OpenAI, después Azure y permite otras rutas compatibles del mismo modelo. Si configuras otro modelo de respaldo, ORVIA también puede recurrir a él ante un fallo temporal de la ruta principal.
+
+Para una petición libre, el coordinador decide a qué agente delegarla. Comercial interpreta ventas y cotizaciones, Inventario elige herramientas de existencias y catálogo, y Financiero prepara informes y análisis de precios. Cada especialista usa el modelo configurado en `OPENROUTER_SPECIALIST_MODEL` con sus propias instrucciones y herramientas permitidas. Las instrucciones directas reconocidas pueden pasar al servicio local. Los servicios verifican permisos y ejecutan los movimientos en la base de datos.
+
+Para dictar, concede el permiso de micrófono, pulsa **Dictar instrucción**, habla y pulsa **Detener grabación**. El backend envía la grabación a OpenRouter para transcribirla. Puedes revisar y editar el texto antes de enviarlo. En navegadores con reconocimiento nativo y sin grabación compatible, ORVIA puede usar el reconocimiento del navegador. La lectura en voz alta de los resultados usa la síntesis del navegador.
+
+El coordinador envía al modelo la instrucción, la aclaración en curso si existe, las operaciones habilitadas y referencias del catálogo de la empresa. Los precios, las cantidades disponibles, los comprobantes y las ganancias provienen de la base de datos.
+
+## Arranque en Windows
+
+Requisitos: Node.js 22.12 o posterior, Python 3.10 o posterior, uv y Docker con el motor Linux activo. Desde la carpeta del proyecto:
+
+```powershell
+python scripts/init_env.py
+uv venv --python python .venv
+uv pip install --python .venv/Scripts/python.exe -r requirements.txt
+npm ci
+npm run build
+docker compose up -d --wait db
+.venv/Scripts/python.exe -m uvicorn backend.main:app --env-file .env --host 127.0.0.1 --port 8077
+```
+
+El panel queda en [127.0.0.1:8077](http://127.0.0.1:8077). PostgreSQL escucha en el puerto local 55438 y conserva los datos en el volumen de Compose. El primer arranque crea dos empresas y su historial de ejemplo. Para el trabajo diario, basta con iniciar la base y Uvicorn. Después de editar el frontend, vuelve a compilarlo o usa `npm run dev` y abre el puerto 5177.
+
+Para ejecutar una demo independiente con SQLite, inicia Uvicorn sin cargar el archivo `.env` y con `DATABASE_URL` sin definir. Los datos se guardan en `orvia.db`.
+
+## Verificación
+
+```powershell
+.venv/Scripts/python.exe -m pytest -q backend/tests
+npm run build
+npx playwright-core install chromium
+.venv/Scripts/python.exe scripts/check_panel.py
+```
+
+La prueba del panel inicia una instancia temporal con datos aislados. Comprueba la venta, el comprobante, la persistencia de los cambios, el rechazo por falta de stock, los permisos y la navegación móvil. Para reutilizar un Chromium instalado, define `ORVIA_CHROMIUM` con la ruta al ejecutable.
+
+Las evaluaciones externas usan datos de demostración y una base temporal por caso. Sin `--live` imprimen el plan de pruebas. Con `--live` usan la clave de OpenRouter de la raíz del proyecto.
+
+```powershell
+.venv/Scripts/python.exe scripts/eval_chat_libre.py --live --model openai/gpt-6-luna
+.venv/Scripts/python.exe scripts/eval_openrouter.py --live --suite core --model openai/gpt-6-luna
+.venv/Scripts/python.exe scripts/eval_speech.py --live
+.venv/Scripts/python.exe scripts/check_panel.py --live-voice
+.venv/Scripts/python.exe scripts/check_panel.py --live-team
+```
+
+La prueba de venta por voz utiliza un micrófono simulado en Chromium, transcripción, interpretación y una base temporal. La comparación histórica de seis modelos incluye las mediciones por escenario. [Resultados de la hackathon](docs/pruebas-hackathon.md)
+
+## Alcance del prototipo
+
+Una instrucción puede generar hasta doce subtareas con el equipo de IA habilitado. El chat muestra quién ejecutó cada tarea. Las consultas independientes pueden avanzar a la vez. Los cambios de un mismo pedido se guardan en una sola transacción siguiendo el orden solicitado. La identidad de demostración se abre automáticamente en el equipo local.
+
+## Código de los agentes
+
+El [coordinador](backend/agents/coordinador.py) interpreta la petición con OpenRouter y reparte encargos entre [Comercial](backend/agents/comercial.py), [Inventario](backend/agents/inventario.py) y [Financiero](backend/agents/financiero.py). Cada responsable crea [subagentes por encargo](backend/agents/encargo.py) con las herramientas del área y los permisos del usuario. El [grafo de LangGraph](backend/agents/workflow.py) conecta los servicios de una operación. Por ejemplo, una venta pasa por Comercial, Inventario y Financiero.
+
+«No toques Aceite Fino ni Leche PIL. Cambia el precio de Coca-Cola y Agua mineral a 9 y dame un informe de los cambios» crea dos encargos de Inventario. El [coordinador del pedido](backend/multitask.py) mantiene la lista de productos protegidos durante ambos encargos. El [relator](backend/agents/relator.py) recibe sus resultados y compara las fichas antes y después. La prueba de navegador `--live-team` ejecuta este recorrido en una tienda temporal.

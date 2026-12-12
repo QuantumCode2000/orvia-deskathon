@@ -1,0 +1,42 @@
+# Configuración local y credenciales
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Dependencias y compilación de la interfaz
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Python y pruebas
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage/
+playwright-report/
+test-results/
+
+# Datos locales, sesiones y material temporal de grabación
+.runtime/
+*.db
+*.db-*
+*.sqlite*
+*.log
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo

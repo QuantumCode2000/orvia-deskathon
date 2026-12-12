@@ -1,0 +1,19 @@
+name: orvia-core
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: orvia
+      POSTGRES_USER: orvia
+      POSTGRES_PASSWORD: ${ORVIA_DB_PASSWORD:?Configura ORVIA_DB_PASSWORD en .env}
+    ports:
+      - "127.0.0.1:55438:5432"
+    volumes:
+      - orvia-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U orvia -d orvia"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+volumes:
+  orvia-data:

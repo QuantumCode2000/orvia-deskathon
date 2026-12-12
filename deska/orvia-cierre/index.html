@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ORVIA · Cierre de caja</title>
+  <link rel="stylesheet" href="panel.css">
+  <script src="/__deska/sdk.js"></script>
+  <script src="panel.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><span class="brand">orvia</span><h1>Cierre de caja</h1></header>
+    <p id="empty">En ORVIA, pide las ventas de hoy y pulsa «Guardar cierre para Deska». Abre ese archivo aquí.</p>
+    <section id="report" hidden>
+      <p id="company"></p><p id="cut"></p>
+      <div class="total"><span>Ventas al corte</span><strong id="expected"></strong><small id="receipts"></small></div>
+      <form id="compare">
+        <label for="amount">Total cobrado (Bs)</label>
+        <p>Suma efectivo, tarjetas y transferencias de estas ventas.</p>
+        <div class="controls"><input id="amount" inputmode="decimal" placeholder="0,00" required><button>Comparar</button></div>
+      </form>
+      <output id="balance" aria-live="polite"></output>
+    </section>
+    <label class="file">Abrir archivo de cierre<input id="file" type="file" accept=".json,application/json"></label>
+    <p id="status" role="status"></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,173 @@
+.console-incoming:has(.sales-report) {
+  max-width: 100%;
+}
+.console-answer:has(.sales-report) {
+  flex: 1;
+}
+.console-result:has(.sales-report) {
+  background: #fff;
+  padding: 0;
+  overflow: hidden;
+}
+.console-result:has(.sales-report) > .console-response-tools {
+  margin: 0;
+  padding: 9px 14px;
+  border-top: 1px solid #ecf1f2;
+}
+.sales-report {
+  min-width: 0;
+  color: var(--ink);
+  white-space: normal;
+  padding: clamp(12px, 1.35vw, 22px);
+}
+.sales-report-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sales-report-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 35px;
+  height: 35px;
+  border-radius: 9px;
+  background: #e8f4ed;
+  color: #367155;
+}
+.sales-report-head h3 {
+  font-size: 17px;
+  font-weight: 740;
+  letter-spacing: -0.035em;
+  line-height: 1.35;
+}
+.sales-report-head p,
+.sales-report-index,
+.sales-report-table small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.sales-report-totals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 14px 0 12px;
+  padding: 11px 13px;
+  background: var(--brand-wash);
+  border-radius: 8px;
+}
+.sales-report-totals dt,
+.sales-report-table th {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+.sales-report-totals dd {
+  margin: 2px 0 0;
+  color: #0d2a33;
+  font-size: clamp(15px, 1.5vw, 23px);
+  line-height: 1.3;
+  font-weight: 720;
+  letter-spacing: -0.04em;
+}
+.sales-report-totals dd,
+.sales-report-table,
+.sales-report-index {
+  font-variant-numeric: tabular-nums;
+}
+.sales-report-table {
+  width: 100%;
+  border-collapse: collapse;
+  line-height: 1.4;
+}
+.sales-report-table :is(th, td) {
+  padding: 7px 2px;
+  text-align: right;
+}
+.sales-report-table :is(th, td):first-child {
+  text-align: left;
+  padding-right: 5px;
+}
+.sales-report-table :is(th, td):last-child {
+  white-space: nowrap;
+  padding-left: 7px;
+}
+.sales-report-table tr {
+  border-bottom: 1px solid #ecf1f2;
+}
+.sales-report-table td {
+  font-size: 12px;
+}
+.sales-report-table td strong,
+.sales-report-table small {
+  display: block;
+}
+.sales-report-table td strong {
+  font-weight: 610;
+  overflow-wrap: anywhere;
+}
+.sales-report-table small {
+  margin-top: 2px;
+}
+.sales-report-index,
+.sales-report footer,
+.sales-report-index > div,
+.sales-report-download {
+  display: flex;
+  align-items: center;
+}
+.sales-report-index,
+.sales-report footer {
+  justify-content: space-between;
+  gap: 6px;
+}
+.sales-report-index {
+  padding-top: 6px;
+}
+.sales-report-index > div {
+  gap: 3px;
+}
+.sales-report-index button {
+  display: grid;
+  place-items: center;
+  height: 27px;
+  width: 30px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.sales-report button:disabled {
+  opacity: 0.45;
+}
+.sales-report footer {
+  margin-top: 12px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.sales-report details {
+  font-size: 11px;
+  padding-block: 5px;
+  color: #3b5059;
+}
+.sales-report summary {
+  cursor: pointer;
+}
+.sales-report .sales-report-download {
+  font-size: 12px;
+  font-weight: 650;
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+  border-radius: 7px;
+  padding: 7px 11px;
+  gap: 6px;
+}
+.sales-report-download:hover {
+  background: #d2eee8;
+}
+.sales-report .sales-report-empty {
+  padding-block: 11px;
+  color: var(--muted);
+}
+.sales-report .sales-report-error {
+  color: #ab354a;
+  margin: 6px 0;
+}

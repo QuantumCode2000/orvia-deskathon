@@ -1,0 +1,87 @@
+.purchase-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  padding: 15px;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.console-bubble:has(> .purchase-card) {
+  background: white;
+  border-color: var(--brand-border);
+}
+.console-bubble > .purchase-card {
+  border: 0;
+  padding: 0;
+}
+.purchase-card header,
+.purchase-title,
+.purchase-subtitle,
+.purchase-total {
+  display: flex;
+  align-items: center;
+  gap: 3px 8px;
+  flex-wrap: wrap;
+}
+.purchase-card header {
+  font-size: 12px;
+  color: var(--brand);
+}
+.purchase-card time,
+.purchase-subtitle,
+.purchase-dialog time,
+.purchase-id {
+  font-size: 11px;
+  color: var(--muted);
+}
+.purchase-card header time { margin-left: auto; }
+.purchase-title { margin: 12px 0 3px; }
+.purchase-title strong { font-size: 16px; letter-spacing: -.025em; }
+.purchase-title span,
+.purchase-id code { font: 11px var(--font-mono); color: var(--muted); }
+.purchase-subtitle span { display: inline-flex; align-items: center; gap: 4px; }
+.purchase-total {
+  margin: 11px 0;
+  padding: 8px 10px;
+  justify-content: space-between;
+  border-radius: 7px;
+  background: var(--brand-wash);
+  color: var(--brand-strong);
+  font-size: 12px;
+}
+.purchase-total strong { font-size: 16px; }
+.purchase-card table { width: 100%; font-size: 12px; line-height: 1.4; }
+.purchase-card :is(td, th) { padding: 4px 0 4px 6px; text-align: right; }
+.purchase-card th:first-child { padding-left: 0; text-align: left; }
+.purchase-card thead th { border-bottom: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+.purchase-card th { font-weight: 550; }
+.purchase-card td:last-child { font-weight: 700; }
+.inventory-table .inv-lots {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 11px;
+  margin-top: 3px;
+}
+.purchase-dialog { grid-template-columns: minmax(0, 1fr); font-size: 13px; overflow-wrap: anywhere; }
+.purchase-dialog > header { padding-right: 24px; }
+.purchase-dialog li + li { border-top: 1px solid var(--line); }
+.purchase-dialog summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  color: var(--brand);
+  padding: 12px 2px;
+}
+.purchase-dialog summary strong { margin-left: auto; }
+.purchase-dialog details[open] summary svg { transform: rotate(90deg); }
+.purchase-dialog .purchase-id { margin: 6px 0 12px; }
+@media (pointer: coarse) {
+  .inventory-table .inv-lots { min-height: 34px; font-size: 12px; }
+}
