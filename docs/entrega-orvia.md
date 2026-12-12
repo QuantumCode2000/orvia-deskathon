@@ -26,11 +26,11 @@ En ORVIA, pregunta «¿Qué ventas hubo hoy?» y pulsa **Guardar cierre para Des
 | Video | Hasta 2 min en YouTube, Loom, Google Drive o Vimeo. Debe reproducirse sin cuenta. | [Demo de cinco tareas en 1:56](orvia-chat.mp4) con narración de QuantumCode y subtítulos en español. [Archivo SRT](orvia-chat.srt) y [guion](orvia-chat-guion.md). Queda subir el MP4 a una de las plataformas admitidas y comprobar el enlace público. |
 | Descripción | Problema, uso y agentes de IA | Texto listo en el primer apartado. |
 | Enlace para probar | Opcional | [Abrir ORVIA sin cuenta](http://95.111.237.54:8098/). Usar datos ficticios. |
-| Panel comunitario de Deska | Opcional, hasta 10 puntos extra. Explicar función e instalación. | [Panel](../deska/orvia-cierre/), instrucciones y [archivo de ejemplo](cierre-ejemplo.json) preparados. Falta probar la instalación en Deska Desktop. |
+| Panel comunitario de Deska | Opcional, hasta 10 puntos extra. Explicar función e instalación. | Deska Desktop 2.10.0 reconoció el [panel](../deska/orvia-cierre/) y ejecutó las tres acciones MCP con el [archivo de ejemplo](cierre-ejemplo.json). [Instalación y prueba](../README.md#instalar-el-panel-comunitario-de-deska). |
 
 ## Comprobaciones antes del envío
 
 - Abrir repositorio y video en una ventana privada sin iniciar sesión. Reproducir el video hasta el final y confirmar que dura dos minutos o menos.
 - Comprobar que el repositorio incluye la carpeta del panel y el JSON de ejemplo. Excluir credenciales, archivos de entorno y bases de datos locales.
-- Cargar el panel en Deska Desktop y repetir los dos conteos. La prueba en Chromium usó el código del panel con un SDK simulado. El validador local de ejemplos solo admite SDK 1. Este panel declara SDK 8 y usa el permiso de agente, según la [guía de Deska para paneles con MCP](https://deska.dev/docs/panel-mcp) y la [referencia del manifiesto](https://deska.dev/docs/panel-manifest).
+- Para demostrar el cierre, usar los mismos conteos que se verificaron en **Try an action** de Deska. Con Bs 862,50 faltan Bs 17,00 y con Bs 879,50 la diferencia es cero.
 - Guardar desde **Mi equipo** y comprobar allí los enlaces enviados.

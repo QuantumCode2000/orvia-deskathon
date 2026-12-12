@@ -1,6 +1,6 @@
 # ORVIA Core
 
-**[Probar ORVIA en el navegador](http://95.111.237.54:8098/) · [Ver la demostración de 1 min 56 s](docs/orvia-chat.mp4) · [Leer el guion](docs/orvia-chat-guion.md)**
+**[Probar ORVIA en el navegador](http://95.111.237.54:8098/) · [Ver la demostración de 1 min 56 s](docs/orvia-chat.mp4) · [Leer el guion](docs/orvia-chat-guion.md) · [Probar el panel de Deska](#instalar-el-panel-comunitario-de-deska)**
 
 ORVIA es un asistente de gestión para quienes atienden una tienda. Desde un chat en español pueden registrar entradas de mercadería, descontar pérdidas, cambiar precios, vender y revisar las cuentas del día.
 
@@ -73,18 +73,33 @@ Puedes dar de alta un artículo diciendo «Pepsi es un nuevo producto». ORVIA r
 
 ## Instalar el panel comunitario de Deska
 
-1. En Deska Desktop 2.9 o posterior, abre **Marketplace → My panels → Create a panel → Load a folder**. Elige la carpeta [deska/orvia-cierre](deska/orvia-cierre), que contiene el manifiesto.
-2. Selecciona **Add to canvas**. En ORVIA pide «¿Qué vendimos hoy?» y pulsa **Guardar cierre para Deska**. En el panel de Deska pulsa **Abrir archivo de cierre** y selecciona el JSON descargado.
-3. Introduce el total que contaste para esas ventas entre efectivo, tarjetas y transferencias. **Comparar** muestra cuánto falta, cuánto sobra o si el cierre cuadra. El conteo queda guardado en el panel de este equipo.
-4. Para usar sus acciones, habilita el MCP del panel en Deska. Desde una tarea supervisada local, pide «Consulta el cierre abierto de ORVIA» o «Conté 250 bolivianos entre todos los medios de pago. Compara mis cobros con este cierre». También puedes pedirle que abra un archivo de cierre que le hayas proporcionado. Para una carpeta de desarrollo, Deska expone las acciones mediante `panels_connected` y `panel_action`.
+**ORVIA · Cierre de caja** compara las ventas registradas en ORVIA con lo que cobraste en efectivo, tarjetas y transferencias. Muestra cuánto falta, cuánto sobra o si la caja cuadra. Deska guarda el conteo de cada cierre en tu equipo.
+
+1. Descarga y descomprime el repositorio o clónalo. En Deska Desktop 2.9 o posterior, abre **Marketplace → My panels** y baja hasta **Create a panel**.
+2. Pulsa **Load a folder** y selecciona la carpeta [deska/orvia-cierre](deska/orvia-cierre), que contiene `panel.json`. Cuando aparezca **Ready**, pulsa **Add to canvas**.
+3. En el panel, pulsa **Abrir archivo de cierre** y elige [docs/cierre-ejemplo.json](docs/cierre-ejemplo.json). El archivo contiene cuatro ventas de Mercado Andino por **Bs 879,50**.
+4. En **Total cobrado (Bs)** escribe `862,50` y pulsa **Comparar**. Repite con `879,50` para comprobar ambos resultados.
+
+| Total cobrado | Resultado esperado |
+| --- | --- |
+| Bs 862,50 | Faltan Bs 17,00 |
+| Bs 879,50 | El cierre cuadra |
+
+Para usar las ventas de tu sesión, pregunta «¿Qué vendimos hoy?» en el [chat de ORVIA](http://95.111.237.54:8098/). En el informe diario pulsa **Guardar cierre para Deska** y abre el JSON descargado en el panel. El archivo refleja las ventas hasta ese momento. Si registras más ventas, genera un cierre nuevo.
+
+### Acciones MCP verificadas en Deska Desktop 2.10.0
+
+Probamos las tres acciones desde **Try an action** con el archivo de ejemplo. La consulta devolvió `faltante` con una diferencia de −1700 centavos en el primer conteo y `cuadra` con diferencia cero en el segundo.
+
+Para repetir la prueba, abre **ORVIA · Cierre de caja** en **Loaded folders** y comprueba que el MCP del panel esté habilitado. En **Try an action**, selecciona cada acción y pulsa **Run**. Los importes de la API se expresan en centavos.
 
 | Acción | Qué hace |
 | --- | --- |
-| `importar_cierre` | Abre el contenido JSON del archivo diario exportado. |
-| `consultar_cierre` | Lee empresa, corte, número de ventas e importe. Devuelve el conteo y la diferencia cuando existen. |
-| `conciliar_cobros` | Compara el conteo en centavos con el informe identificado. |
+| `importar_cierre` | Pega el contenido completo del JSON en `informe` para abrir el cierre. |
+| `consultar_cierre` | Ejecuta sin argumentos para obtener el `id` del cierre, la empresa, las ventas y el total. Repite después de cada conteo para consultar la diferencia y el estado. |
+| `conciliar_cobros` | Usa el `id` del cierre y escribe `86250` o `87950` en `centavos` para registrar el conteo. |
 
-El panel trabaja con los totales al momento del corte y guarda la conciliación en Deska. Exporta otro informe después de nuevas ventas para actualizar el corte. [Guía de paneles MCP de Deska](https://deska.dev/docs/panel-mcp)
+Desde una tarea local supervisada también puedes pedir «Consulta el cierre abierto de ORVIA» o «Conté 862,50 bolivianos. Compara mis cobros con este cierre». Para una carpeta de desarrollo, Deska expone las acciones mediante `panels_connected` y `panel_action`. [Guía de paneles MCP de Deska](https://deska.dev/docs/panel-mcp)
 
 ## Conectar la IA y la voz
 
