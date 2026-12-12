@@ -10,6 +10,7 @@ export interface Company {
   role: string
 }
 export interface Session {
+  demoId?: string
   user: User
   companies: Company[]
   ai: { enabled: boolean; model: string }

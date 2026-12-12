@@ -783,6 +783,8 @@ def structured_completion(model, key, message, system, response_type):
     elif model.startswith(('openai/gpt-5', 'anthropic/claude-haiku-5', 'qwen/qwen4', 'qwen/qwen-4')):
         payload['reasoning'] = {'effort': 'none'}
         payload['max_tokens'] = max(payload['max_tokens'], 1200)
+    from .limits import reserve_call
+    reserve_call()
     response = httpx.post(URL, headers={'Authorization': 'Bearer ' + key}, json=payload,
                           timeout=httpx.Timeout(20, connect=5), follow_redirects=False)
     if response.status_code != 200:

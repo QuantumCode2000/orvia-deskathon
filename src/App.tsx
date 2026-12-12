@@ -363,6 +363,7 @@ function Workspace({
         <main className="split-space">
           <div className="split-chat">
             <Console
+              demoId={session.demoId}
               ai={session.ai}
               work={work}
               onExecute={execute}

@@ -1,0 +1,27 @@
+name: orvia-deskathon
+services:
+  orvia:
+    image: ghcr.io/quantumcode2000/orvia-deskathon:${ORVIA_TAG:?Indica la versión de ORVIA}
+    restart: unless-stopped
+    init: true
+    env_file:
+      - .env.production
+    environment:
+      ORVIA_DEMO_AI_CALLS: "240"
+    ports:
+      - "${ORVIA_BIND:-127.0.0.1}:${ORVIA_PORT:-8098}:8077"
+    read_only: true
+    tmpfs:
+      - /tmp:size=160m,mode=1777,noexec,nosuid,nodev
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    pids_limit: 160
+    mem_limit: 768m
+    cpus: 1.5
+    stop_grace_period: 45s
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "3"

@@ -531,6 +531,11 @@
   gap: 8px;
   padding-top: 4px;
 }
+.console-demo-note {
+  color: var(--chat-muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
 .console-mic {
   display: inline-flex;
   align-items: center;

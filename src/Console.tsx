@@ -33,6 +33,7 @@ import type { ChatCommand, CommandResult, Session, TaskCommand, TaskSummary, Wor
 import './console.css'
 
 type ConsoleProps = {
+  demoId?: string
   onExecute: (command: ChatCommand) => Promise<CommandResult>
   work: WorkState | null
   ai: Session['ai']
@@ -313,6 +314,7 @@ function WorkspaceConsole({
   focusToken,
   initialText,
   companyId,
+  demoId,
   ai,
   userId,
   userName,
@@ -321,7 +323,7 @@ function WorkspaceConsole({
   onOpenResult,
   onShowModules,
 }: ConsoleProps) {
-  const key = 'orvia.chat.v1.' + JSON.stringify([userId, companyId])
+  const key = 'orvia.chat.v1.' + JSON.stringify([demoId ?? userId, companyId])
   const conversation = useSyncExternalStore(subscribe, () => conversationFor(key))
   const { turns } = conversation
   const latestTurn = turns.at(-1)
@@ -352,7 +354,7 @@ function WorkspaceConsole({
     const existing = conversationFor(key).turns.slice(-turnLimit)
     async function restore() {
       try {
-        if (existing.length && !sessionStorage.getItem(key + '.recovered')) {
+        if (!demoId && existing.length && !sessionStorage.getItem(key + '.recovered')) {
           await api(historyPath + '/recover', {method: 'POST', signal, body: JSON.stringify(existing.map(t => ({
             ...commandFor(t), sentAt: t.sentAt, answeredAt: t.answeredAt, error: t.error,
           })))})
@@ -375,7 +377,7 @@ function WorkspaceConsole({
     }
     void restore()
     return () => controller.abort()
-  }, [key, historyPath])
+  }, [key, historyPath, demoId])
 
   async function loadEarlier() {
     if (!earlier || loadingEarlier) return
@@ -396,6 +398,15 @@ function WorkspaceConsole({
     }
   }
   const examples = examplesFor(readOnly, productName, modules, ai.enabled)
+  if (demoId && ai.enabled && !readOnly && companyId === 'mercado-andino' &&
+      ['sales', 'inventory', 'receipts', 'finance'].every(m => modules.includes(m))) {
+    examples.unshift({
+      label: 'Probar cinco tareas en un mensaje',
+      text: 'Ingresa 24 Coca-Colas, retira 2 botellas porque se rompieron, cambia su precio a 9 bolivianos, vende 6 Coca-Colas y dime cuánto vendí hoy. Dame un informe de los cambios.',
+      icon: StackIcon,
+      enabled: true,
+    })
+  }
   const canViewReceipts = !disabled && modules.includes('sales') && modules.includes('receipts')
   const canViewPurchases = modules.includes('inventory') && modules.includes('finance')
   const lastReceipt = [...turns].reverse().find((turn) => turn.result?.sale)?.id
@@ -667,6 +678,8 @@ function WorkspaceConsole({
                   <>
                     Consulta las ventas y el inventario de <strong>{companyName}</strong>.
                   </>
+                ) : demoId ? (
+                  'Elige un ejemplo, revisa el mensaje y pulsa Enviar.'
                 ) : (
                   <>
                     Cuéntame qué necesitas en <strong>{companyName}</strong>.
@@ -987,7 +1000,7 @@ function WorkspaceConsole({
             }}
           />
           <div className="console-composer-tools">
-            <button
+            {demoId ? <small className="console-demo-note">Demo temporal · Usa solo datos ficticios</small> : <button
               type="button"
               className={'console-mic' + (voiceActive ? ' console-mic-on' : '')}
               disabled={disabled || !!pending}
@@ -998,7 +1011,7 @@ function WorkspaceConsole({
             >
               {voiceActive ? <StopIcon size={15} weight="fill" /> : <MicrophoneIcon size={17} />}
               <span>{voiceActive ? micAction : 'Dictar'}</span>
-            </button>
+            </button>}
             <Button
               className="console-send"
               type="submit"
@@ -1015,7 +1028,8 @@ function WorkspaceConsole({
           </div>
         </form>
         <div className="console-dock-note">
-          {ai.enabled ? 'El dictado con IA usa OpenRouter.' : 'Presiona Enter para enviar.'}
+          {demoId ? (ai.enabled ? 'Las consultas con IA se procesan en OpenRouter.' : 'Presiona Enter para enviar.')
+            : ai.enabled ? 'El dictado con IA usa OpenRouter.' : 'Presiona Enter para enviar.'}
         </div>
       </footer>
       {receiptId && canViewReceipts && (

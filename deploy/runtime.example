@@ -1,0 +1,6 @@
+# Guardar como .env.production en el servidor. Usar una clave de OpenRouter con cupo.
+# Sin clave, solo funciona el intérprete local.
+OPENROUTER_API_KEY=
+OPENROUTER_MODEL=openai/gpt-6-luna
+OPENROUTER_SPECIALIST_MODEL=openai/gpt-6-luna
+OPENROUTER_FALLBACK_MODEL=openai/gpt-6-luna

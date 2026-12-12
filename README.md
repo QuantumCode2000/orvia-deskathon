@@ -1,5 +1,39 @@
 # ORVIA Core
 
+**[Probar ORVIA en el navegador](http://95.111.237.54:8098/) · [Ver la demostración de 1 min 56 s](docs/orvia-chat.mp4) · [Leer el guion](docs/orvia-chat-guion.md)**
+
+ORVIA es un asistente de gestión para quienes atienden una tienda. Desde un chat en español pueden registrar entradas de mercadería, descontar pérdidas, cambiar precios, vender y revisar las cuentas del día.
+
+## Qué problema resuelve
+
+El proveedor entrega una caja con dos botellas rotas y una clienta espera para pagar. La persona que atiende tiene que anotar la entrada, separar la pérdida de la venta, actualizar el precio y emitir el comprobante. Si deja un paso para después, el inventario y la caja pueden dejar de coincidir. ORVIA permite pedir todo en un mensaje y revisar cada cambio mientras se atiende al cliente.
+
+## Cómo probarlo en un minuto
+
+1. Abre la [tienda de demostración](http://95.111.237.54:8098/) sin crear una cuenta. En **Mercado Andino**, selecciona **Probar cinco tareas en un mensaje**.
+2. Revisa la instrucción, pulsa la flecha de envío una sola vez y sigue los encargos en **En vivo**.
+3. Consulta el informe en el chat. Después pregunta «¿Qué productos tienen stock bajo?» para preparar el siguiente pedido.
+
+> Ingresa 24 Coca-Colas, retira 2 botellas porque se rompieron, cambia su precio a 9 bolivianos, vende 6 Coca-Colas y dime cuánto vendí hoy. Dame un informe de los cambios.
+
+En una tienda recién abierta, las 124 botellas iniciales pasan a **140**. Las dos rotas se registran como pérdida. Las seis vendidas a Bs 9 generan un comprobante por **Bs 54** y elevan el total del día a **Bs 916,50**.
+
+La demo usa datos ficticios y una tienda temporal por navegador. Se reinicia tras 30 minutos de inactividad o al reiniciar el servidor. La conexión por IP usa HTTP y el chat acepta texto. Usa solo datos de ejemplo. Las consultas de IA se procesan en OpenRouter con un cupo compartido.
+
+## Cómo usamos agentes de IA
+
+El coordinador interpreta el mensaje mediante OpenRouter y distribuye las cinco tareas entre tres agentes. Cada uno trabaja con las herramientas y permisos de su área.
+
+| Agente | Qué hace en el ejemplo |
+| --- | --- |
+| Inventario | Registra las 24 botellas, descuenta las dos rotas y cambia el precio de venta. |
+| Comercial | Aplica el precio actualizado, registra la venta y genera el comprobante. |
+| Financiero | Registra el ingreso y el costo, y calcula las ventas del día. |
+
+LangGraph coordina los pasos de la venta. El servidor valida los permisos, calcula los importes y guarda los cambios del pedido en una sola transacción. Si falta un dato, el chat pide una aclaración. Si una operación falla, se revierte el pedido. En **Auditoría** se puede revisar qué ocurrió.
+
+[Cómo desplegar la demo](docs/DEPLOYMENT-PROFILE.md) · [Código de los agentes](#código-de-los-agentes)
+
 ## Compras y tareas en el chat
 
 En Mercado Andino, escribe «Compré 10 cajas de Aceite Fino a Bs 7,50 por unidad». Cuando Orvia pregunte el contenido de cada caja, responde «12». La compra agrega 120 unidades por Bs 900. En Inventario, **Ver lotes** muestra la fecha, el almacén, las unidades recibidas y los costos antes y después de la compra. El promedio se calcula para toda la empresa. Las ventas anteriores conservan el costo con que se registraron.
@@ -8,9 +42,7 @@ Mientras falta algún dato puedes consultar «¿Cuánto vendí hoy?» o pulsar *
 
 [Especificación 005](docs/specs/005-motor-de-agentes.md) · [Evaluación reproducible](docs/evaluacion-motor-005.md)
 
-Al actualizar, compila la interfaz con `npm run build` y reinicia la instancia. El servidor crea las tablas de tareas, eventos, pasos y compras sin borrar el historial. El modo de demostración comparte un usuario por instalación. Las consultas y operaciones con lenguaje libre requieren OpenRouter configurado en el backend. La compra del ejemplo admite resolución local.
-
-ORVIA es para quien atiende una tienda. La persona cuenta lo que acaba de vender y recibe el comprobante. ORVIA descuenta las unidades, registra el ingreso y conserva la conversación. Al terminar el turno, puede pedir el informe del día y llevarse las ventas en CSV. [Ver la demo de 41 segundos](docs/demo-orvia.mp4)
+Al actualizar, compila la interfaz con `npm run build` y reinicia la instancia. El servidor crea las tablas de tareas, eventos, pasos y compras sin borrar el historial. La instalación local con `backend.main:app` comparte un usuario por instalación. Las consultas y operaciones con lenguaje libre requieren OpenRouter configurado en el backend. La compra del ejemplo admite resolución local.
 
 Puedes empezar escribiendo solo «aceite fino». ORVIA busca en el catálogo de la empresa. Si lo encuentra, abre su ficha. Si el artículo falta y tienes permiso, ofrece crearlo y pregunta por los datos necesarios. Después puedes referirte a él diciendo «quiero cambiar su precio». [Herramientas del chat](docs/specs/004-herramientas-en-el-chat.md) · [Pruebas de conversación](docs/pruebas-chat-natural.md) · [Criterios de la hackathon](docs/specs/002-entrega-hackathon.md)
 

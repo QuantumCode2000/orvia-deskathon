@@ -4,11 +4,11 @@
 
 ## Descripción para el formulario
 
-En una tienda pequeña, quien atiende al cliente también registra las ventas, actualiza el inventario y revisa los cobros al terminar el turno. Si anota una venta en un solo lugar, las existencias y las cuentas pueden quedar desactualizadas.
+ORVIA ayuda a quienes atienden una tienda a mantener el inventario y la caja al día. Mientras atienden al cliente, pasar de una pantalla a otra para registrar entradas, pérdidas, precios y ventas puede llevar a omitir pasos.
 
-Con ORVIA, esa persona escribe o dicta en español. Puede preguntar «¿Cuánto cuestan dos Coca-Colas?» sin mover el inventario. Cuando pide registrar la venta, recibe un comprobante, se descuentan las dos unidades y se registra el ingreso. Al terminar el día puede consultar las ventas y descargar el detalle.
+En el chat se pueden pedir varias tareas en un solo mensaje. Por ejemplo, «Ingresa 24 Coca-Colas, retira 2 botellas porque se rompieron, cambia su precio a 9 bolivianos, vende 6 Coca-Colas y dime cuánto vendí hoy. Dame un informe de los cambios».
 
-Usamos agentes de IA para interpretar las instrucciones y elegir las herramientas de la tienda. El coordinador identifica la intención y delega el pedido. En una venta, LangGraph organiza el trabajo de tres agentes. Comercial verifica el precio del catálogo y genera el comprobante. Inventario descuenta las unidades y Financiero registra el ingreso y el costo. El servidor comprueba los permisos y guarda los cambios juntos. La persona puede revisar cada paso en Auditoría.
+Usamos un agente coordinador de IA para interpretar el mensaje y repartir las tareas. Inventario actualiza las existencias y el precio, Comercial registra la venta y genera el comprobante, y Financiero calcula el total del día. El servidor valida los permisos y guarda los cambios juntos. La persona puede seguir el trabajo en vivo y revisar el informe en el chat.
 
 ## Panel de Deska para el formulario
 
@@ -22,10 +22,10 @@ En ORVIA, pregunta «¿Qué ventas hubo hoy?» y pulsa **Guardar cierre para Des
 
 | Campo | Requisito de la convocatoria | Estado en esta carpeta |
 | --- | --- | --- |
-| Repositorio | Público en GitHub o GitLab | Falta confirmar la URL pública. Esta carpeta no tiene un remoto Git configurado. |
-| Video | Hasta 2 min en YouTube, Loom, Google Drive o Vimeo. Debe reproducirse sin cuenta. | [Video final de 1:56](orvia-demo-subtitulada.mp4) con narración de QuantumCode y subtítulos en español. [Archivo SRT](orvia-demo.srt) y [guion](guion-orvia.md). Queda subir el MP4 y comprobar el enlace público. |
+| Repositorio | Público en GitHub o GitLab | [QuantumCode2000/orvia-deskathon](https://github.com/QuantumCode2000/orvia-deskathon) |
+| Video | Hasta 2 min en YouTube, Loom, Google Drive o Vimeo. Debe reproducirse sin cuenta. | [Demo de cinco tareas en 1:56](orvia-chat.mp4) con narración de QuantumCode y subtítulos en español. [Archivo SRT](orvia-chat.srt) y [guion](orvia-chat-guion.md). Queda subir el MP4 a una de las plataformas admitidas y comprobar el enlace público. |
 | Descripción | Problema, uso y agentes de IA | Texto listo en el primer apartado. |
-| Enlace para probar | Opcional | No se identificó una URL pública de la aplicación. Omitir si solo está disponible en local. |
+| Enlace para probar | Opcional | [Abrir ORVIA sin cuenta](http://95.111.237.54:8098/). Usar datos ficticios. |
 | Panel comunitario de Deska | Opcional, hasta 10 puntos extra. Explicar función e instalación. | [Panel](../deska/orvia-cierre/), instrucciones y [archivo de ejemplo](cierre-ejemplo.json) preparados. Falta probar la instalación en Deska Desktop. |
 
 ## Comprobaciones antes del envío

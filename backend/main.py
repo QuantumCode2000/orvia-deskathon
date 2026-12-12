@@ -141,7 +141,8 @@ def create_app(database_url: str | None = None) -> FastAPI:
                 Membership.user_id == user.id,
             ).order_by(Membership.role, Company.name)).all()
             from .ai import DEFAULT_MODEL
-            return {'user': {'id': user.id, 'name': user.name, 'role': memberships[0][1]},
+            return {**({'demoId': app.state.demo_id} if hasattr(app.state, 'demo_id') else {}),
+                    'user': {'id': user.id, 'name': user.name, 'role': memberships[0][1]},
                     'ai': {'enabled': bool(os.getenv('OPENROUTER_API_KEY', '').strip()),
                            'model': os.getenv('OPENROUTER_MODEL') or DEFAULT_MODEL,
                            'fallbackModel': os.getenv('OPENROUTER_FALLBACK_MODEL', DEFAULT_MODEL) or None,
