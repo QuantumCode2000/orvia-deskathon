@@ -17,7 +17,7 @@ $revision = git rev-parse HEAD
 $tag = "git-" + $revision.Substring(0,12)
 $image = "ghcr.io/quantumcode2000/orvia-deskathon:$tag"
 docker build --platform linux/amd64 --build-arg REVISION=$revision -t $image .
-docker push $image
+docker push --platform linux/amd64 $image
 ```
 
 En el servidor usa un directorio privado con `compose.demo.yaml`, `deploy/runtime.example` y esta guía. Verifica el SHA-256 del paquete de estos archivos antes de extraerlo. El servidor necesita acceso de lectura a la imagen. Guarda la configuración de OpenRouter siguiendo la plantilla en `.env.production`, con permisos 600. Conserva la configuración del entorno fuera del repositorio y de la imagen.
@@ -26,7 +26,7 @@ En `.env.release` establece `ORVIA_TAG` con el valor de `$tag` y `ORVIA_PORT=809
 
 ```sh
 docker compose --env-file .env.release -f compose.demo.yaml config -q
-docker compose --env-file .env.release -f compose.demo.yaml config --images
+docker compose --env-file .env.release -f compose.demo.yaml config --format json | python3 -c 'import json,sys; print(json.load(sys.stdin)["services"]["orvia"]["image"])'
 docker compose --env-file .env.release -f compose.demo.yaml pull orvia
 docker compose --env-file .env.release -f compose.demo.yaml up -d --wait orvia
 docker compose --env-file .env.release -f compose.demo.yaml ps
